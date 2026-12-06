@@ -3,6 +3,9 @@ package il.ac.tau.cs.software1.bigram;
 import java.io.IOException;
 import java.util.Locale;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+
 public class BigramModel {
     public static final int MAX_VOCABULARY_SIZE = 14500;
     public static final String VOC_FILE_SUFFIX = ".voc";
@@ -78,13 +81,23 @@ public class BigramModel {
      * @post: mVocabulary = prev(mVocabulary)
      * @post: mBigramCounts = prev(mBigramCounts)
      */
+
+    private static boolean containsWord(String[] arr, int limit, String word) {
+        for (int i = 0; i < limit; i++) {
+            if (arr[i].equals(word)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        String[] tempVocab = new String[self.MAX_VOCABULARY_SIZE]
-        int count = 0
+        String[] tempVocab = new String[MAX_VOCABULARY_SIZE];
+        int count = 0;
 
         try(BufferedReader reader = new BufferedReader(new FileReader(fileName))){
             String line;
-            while((line = reader.readLine() != null) && (count < MAX_VOCABULARY_SIZE)){
+            while((line = reader.readLine()) != null && (count < MAX_VOCABULARY_SIZE)){
                 String[] tokens = line.split("\\s+");
                 for(String token: tokens){
                     String normalized = normalizeWord(token);
