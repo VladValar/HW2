@@ -123,8 +123,29 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+        int vocabSize = vocabulary.length;
+        int[][] counts = new int[vocabSize][vocabSize];
+
+        try(BufferedReader reader = new BufferedReader(new FileReader(fileName))){
+            String line;
+            while((line = reader.readLine()) != null){
+                String[] tokens = line.split("\\s+");
+                int prevIndex = -1;
+                for(String token: tokens){
+                    String normalized = normalizeWord(token);
+                    int currentIndex = (normalized!= null) ? findIndex(vocabulary, normalized) : -1;
+                    if (currentIndex != -1){
+                        if (prevIndex != -1){
+                            counts[prevIndex][currentIndex]++;
+                        }
+                        prevIndex = currentIndex;
+                    } else {
+                        prevIndex = -1; // reset if the word is not in vocabulary
+                    }
+                }
+            }
+        }
+        return counts;
     }
 
     /*
