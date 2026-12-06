@@ -51,8 +51,6 @@ public class PacmanPlayer extends PacmanGameObject {
 				addScore(bonus.bonusScore);
 			}
 			
-			other.destroy();
-			
 			// Hint: every PacmanBonus is also a Collectible
 		}
 	}
