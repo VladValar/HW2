@@ -102,6 +102,7 @@ public class BigramModel {
                 for(String token: tokens){
                     String normalized = normalizeWord(token);
                     if (normalized != null && !containsWord(tempVocab, count, normalized)){
+                        tempVocab[count] = normalized;
                         count++;
                         if (count == MAX_VOCABULARY_SIZE)
                             break;
